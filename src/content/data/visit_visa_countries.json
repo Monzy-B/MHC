@@ -1,0 +1,50 @@
+[
+  {
+    "id": "turkey",
+    "slug": "turkey",
+    "name": "Turkey",
+    "shortIntro": "Turkey is a popular destination for visitors from Qatar. Requirements can vary by nationality, and our team will confirm whether an e-visa applies to you.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "uk",
+    "slug": "uk",
+    "name": "United Kingdom",
+    "shortIntro": "The UK Standard Visitor route covers tourism, family visits and certain business activities. Check which entry document applies to your passport and travel plans.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "usa",
+    "slug": "usa",
+    "name": "United States",
+    "shortIntro": "US visitor visas cover tourism, family visits and certain business activities. The right entry route and appointment process depend on your passport and travel plans.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "canada",
+    "slug": "canada",
+    "name": "Canada",
+    "shortIntro": "You may need a visitor visa or an electronic travel authorization (eTA) to visit Canada. The requirements depend on your passport and how you travel.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "europe",
+    "slug": "europe",
+    "name": "Europe",
+    "shortIntro": "European visit visas cover a wide range of destinations. Our team will guide you through the correct process for your chosen country.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "schengen",
+    "slug": "schengen",
+    "name": "Schengen Countries",
+    "shortIntro": "A Schengen short-stay visa can cover visits to member countries. For multi-country trips, the application normally goes to the country that is your main destination.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  }
+]

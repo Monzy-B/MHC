@@ -1,0 +1,50 @@
+[
+  {
+    "id": "turkey",
+    "slug": "turkey",
+    "name": "Turkey",
+    "shortIntro": "Turkey offers work permit options for a range of professions. Requirements can vary by nationality and job type, and our team will guide you through the correct process.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "uk",
+    "slug": "uk",
+    "name": "United Kingdom",
+    "shortIntro": "The UK Skilled Worker visa allows you to work for an approved employer in the UK. A job offer from a licensed sponsor is required before applying.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "usa",
+    "slug": "usa",
+    "name": "United States",
+    "shortIntro": "US work visas cover a range of employment categories, from skilled workers to intra-company transfers. The process typically involves employer sponsorship and USCIS approval.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "canada",
+    "slug": "canada",
+    "name": "Canada",
+    "shortIntro": "Canada offers several work permit pathways, including employer-specific and open work permits. Many applications are processed through the IRCC online portal.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "europe",
+    "slug": "europe",
+    "name": "Europe",
+    "shortIntro": "We assist with employment-based work permit applications in various European countries. Our team will guide you to the right pathway for your destination.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  },
+  {
+    "id": "schengen",
+    "slug": "schengen",
+    "name": "Schengen Countries",
+    "shortIntro": "Several Schengen countries offer work permit pathways for skilled workers. Our team will advise on the correct process for your chosen destination.",
+    "notes": "Our consultant may request additional documents depending on your destination and case.",
+    "extraDocs": []
+  }
+]

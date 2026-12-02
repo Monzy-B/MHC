@@ -1,0 +1,3 @@
+Land contours: Natural Earth, public domain (naturalearthdata.com).
+Imagery detail: earth_atmos_2048.jpg from the Three.js examples (threejs.org).
+Globe colors and treatment created for MH Consultancy.

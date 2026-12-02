@@ -1,0 +1,108 @@
+{
+  "hero": {
+    "headline": "Your Journey Abroad Starts Here",
+    "subline": "Visa and immigration support from our team in Doha, Qatar"
+  },
+  "about": {
+    "heading": "About MH Consultancy",
+    "body": [
+      {
+        "id": "p1",
+        "text": "At MH Consultancy, we offer comprehensive support for all your visa and immigration needs, ensuring a smooth process from start to finish."
+      },
+      {
+        "id": "p2",
+        "text": "Our dedicated team in Doha, Qatar, is here to guide you through every step."
+      }
+    ]
+  },
+  "services": {
+    "heading": "Our Services",
+    "items": [
+      {
+        "id": "work-permit",
+        "title": "Work Permit",
+        "description": "Full support for work permit applications in Qatar and abroad.",
+        "cta": "View Countries",
+        "href": "/services/work-permit"
+      },
+      {
+        "id": "visit-visa",
+        "title": "Visit Visa",
+        "description": "Hassle-free visit visa processing for tourism, family, and business.",
+        "cta": "View Countries",
+        "href": "/services/visit-visa"
+      },
+      {
+        "id": "business-formation",
+        "title": "Business Formation",
+        "description": "End-to-end company setup and licensing support in Qatar.",
+        "cta": "Get Started",
+        "href": "/services/business-formation"
+      }
+    ]
+  },
+  "howItWorks": {
+    "heading": "How It Works",
+    "steps": [
+      {
+        "id": "step-1",
+        "number": "01",
+        "title": "Choose your service",
+        "description": "Tell us what you need — work permit, visit visa, or business formation — and we will take it from there."
+      },
+      {
+        "id": "step-2",
+        "number": "02",
+        "title": "Send your documents",
+        "description": "We give you a clear checklist of everything required so nothing is missed."
+      },
+      {
+        "id": "step-3",
+        "number": "03",
+        "title": "We review and guide you",
+        "description": "Our team checks your documents, flags any issues, and prepares your application."
+      },
+      {
+        "id": "step-4",
+        "number": "04",
+        "title": "We follow your process through to the end",
+        "description": "We track your application and keep you updated at every stage until a decision is reached."
+      }
+    ]
+  },
+  "whyUs": {
+    "heading": "Why Choose MH Consultancy",
+    "items": [
+      {
+        "id": "experienced-team",
+        "title": "Professional and experienced team",
+        "description": "Our consultants bring hands-on experience across a wide range of visa and immigration services."
+      },
+      {
+        "id": "transparent-process",
+        "title": "Clear and transparent process",
+        "description": "We keep you informed at every stage so there are no surprises along the way."
+      },
+      {
+        "id": "step-by-step",
+        "title": "Step-by-step guidance",
+        "description": "We walk you through every requirement so you always know what comes next."
+      },
+      {
+        "id": "client-support",
+        "title": "Reliable client support",
+        "description": "Our team is available to answer your questions and provide updates throughout your application."
+      },
+      {
+        "id": "accuracy",
+        "title": "Focus on accuracy and compliance",
+        "description": "We review every document carefully to help ensure your application meets all requirements."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Ready to start?",
+    "subtext": "Talk to our team on WhatsApp and we will get things moving."
+  }
+}

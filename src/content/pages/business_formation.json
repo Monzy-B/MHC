@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "eyebrow": "Our services",
+    "title": "Business Formation",
+    "intro": "MH Consultancy helps clients set up different types of companies in Qatar. Select your situation below to get started."
+  },
+  "choicePrompt": "Which applies to you?",
+  "qatari": {
+    "title": "Qatari Resident",
+    "subtitle": "You hold a Qatar ID (QID) and reside in Qatar",
+    "docLabel": "What you need to provide",
+    "doc": "Qatar ID (QID), front and back",
+    "note": "Our team will confirm any additional requirements for your specific company type."
+  },
+  "foreign": {
+    "title": "Foreign National",
+    "subtitle": "You hold an international passport and are not a Qatari resident",
+    "docLabel": "What you need to provide",
+    "doc": "International passport (valid, with blank pages)",
+    "note": "Our team will confirm any additional requirements for your specific company type."
+  }
+}
