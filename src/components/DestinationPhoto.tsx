@@ -13,7 +13,7 @@ export default function DestinationPhoto({ photo, priority = false }: { photo: P
       />
       <figcaption>
         <span>{photo.location}</span>
-        <a href="/assets/destinations/photo-credits.txt" target="_blank" rel="noopener noreferrer">Photo credits</a>
+        <a href="/photo-credits" target="_blank" rel="noopener noreferrer">Photo credits</a>
       </figcaption>
     </figure>
   );

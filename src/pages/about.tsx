@@ -69,7 +69,7 @@ export default function AboutPage() {
               <img src="/assets/destinations/doha-corniche.webp" alt="A wooden dhow on Doha Bay with the West Bay skyline behind it" loading="lazy" decoding="async" />
               <figcaption>
                 <span>Doha Corniche, Qatar</span>
-                <a href="/assets/destinations/photo-credits.txt" target="_blank" rel="noopener noreferrer">Photo credits</a>
+                <a href="/photo-credits" target="_blank" rel="noopener noreferrer">Photo credits</a>
               </figcaption>
             </figure>
             <div>

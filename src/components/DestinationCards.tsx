@@ -57,7 +57,7 @@ export default function DestinationCards({ countries, service }: {
           );
         })}
       </div>
-      <a href="/assets/destinations/photo-credits.txt" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
+      <a href="/photo-credits" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
         Photo credits
       </a>
     </>

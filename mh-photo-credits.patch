@@ -1,0 +1,196 @@
+diff --git a/src/components/DestinationCards.tsx b/src/components/DestinationCards.tsx
+index 25dc13a..9943857 100644
+--- a/src/components/DestinationCards.tsx
++++ b/src/components/DestinationCards.tsx
+@@ -57,7 +57,7 @@ export default function DestinationCards({ countries, service }: {
+           );
+         })}
+       </div>
+-      <a href="/assets/destinations/photo-credits.txt" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
++      <a href="/photo-credits" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
+         Photo credits
+       </a>
+     </>
+diff --git a/src/components/DestinationPhoto.tsx b/src/components/DestinationPhoto.tsx
+index 5677337..685a290 100644
+--- a/src/components/DestinationPhoto.tsx
++++ b/src/components/DestinationPhoto.tsx
+@@ -13,7 +13,7 @@ export default function DestinationPhoto({ photo, priority = false }: { photo: P
+       />
+       <figcaption>
+         <span>{photo.location}</span>
+-        <a href="/assets/destinations/photo-credits.txt" target="_blank" rel="noopener noreferrer">Photo credits</a>
++        <a href="/photo-credits" target="_blank" rel="noopener noreferrer">Photo credits</a>
+       </figcaption>
+     </figure>
+   );
+diff --git a/src/pages/about.tsx b/src/pages/about.tsx
+index 267b508..b55d2b0 100644
+--- a/src/pages/about.tsx
++++ b/src/pages/about.tsx
+@@ -69,7 +69,7 @@ export default function AboutPage() {
+               <img src="/assets/destinations/doha-corniche.webp" alt="A wooden dhow on Doha Bay with the West Bay skyline behind it" loading="lazy" decoding="async" />
+               <figcaption>
+                 <span>Doha Corniche, Qatar</span>
+-                <a href="/assets/destinations/photo-credits.txt" target="_blank" rel="noopener noreferrer">Photo credits</a>
++                <a href="/photo-credits" target="_blank" rel="noopener noreferrer">Photo credits</a>
+               </figcaption>
+             </figure>
+             <div>
+diff --git a/src/pages/index.tsx b/src/pages/index.tsx
+index a857129..66d56d2 100644
+--- a/src/pages/index.tsx
++++ b/src/pages/index.tsx
+@@ -281,7 +281,7 @@ export default function HomePage() {
+               </Link>
+             ))}
+           </div>
+-          <a href="/assets/destinations/photo-credits.txt" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
++          <a href="/photo-credits" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
+             Photo credits
+           </a>
+         </div>
+@@ -345,7 +345,7 @@ export default function HomePage() {
+               </div>
+             ))}
+           </div>
+-          <a href="/assets/destinations/photo-credits.txt" target="_blank" rel="noopener noreferrer" className="mh-why-photo-credit">Photo credits</a>
++          <a href="/photo-credits" target="_blank" rel="noopener noreferrer" className="mh-why-photo-credit">Photo credits</a>
+         </div>
+       </section>
+ 
+diff --git a/src/pages/photo-credits.tsx b/src/pages/photo-credits.tsx
+new file mode 100644
+index 0000000..0cfe6ed
+--- /dev/null
++++ b/src/pages/photo-credits.tsx
+@@ -0,0 +1,98 @@
++import { Helmet } from '@dr.pogodin/react-helmet';
++import LightSection from '@/components/LightSection';
++import Link from '@/components/SiteLink';
++import creditsText from '../../public/assets/destinations/photo-credits.txt?raw';
++
++type PhotoCredit = {
++  location: string;
++  attribution: string;
++  links: string[];
++};
++
++type CreditGroup = {
++  title: string;
++  licenseUrl?: string;
++  credits: PhotoCredit[];
++};
++
++function readCredits(text: string) {
++  const [, , ...entries] = text.trim().split(/\r?\n\s*\r?\n/);
++  const groups: CreditGroup[] = [];
++  let current: CreditGroup = { title: 'Featured photography', credits: [] };
++  groups.push(current);
++
++  for (const entry of entries) {
++    const [heading, ...links] = entry.split(/\r?\n/);
++    const [location, attribution] = heading.split(' — ', 2);
++
++    if (!attribution) {
++      current = { title: heading.split(' (')[0], licenseUrl: links[0], credits: [] };
++      groups.push(current);
++      continue;
++    }
++
++    current.credits.push({ location, attribution, links });
++  }
++
++  return groups;
++}
++
++const creditGroups = readCredits(creditsText);
++
++function CreditLink({ href, children }: { href: string; children: React.ReactNode }) {
++  return (
++    <a href={href} target="_blank" rel="noopener noreferrer"
++      className="font-semibold text-[hsl(var(--accent))] underline underline-offset-4">
++      {children}
++    </a>
++  );
++}
++
++export default function PhotoCreditsPage() {
++  return (
++    <>
++      <Helmet>
++        <title>Photo Credits — MH Consultancy</title>
++        <meta name="description" content="Photographers, original images and licenses for photography on the MH Consultancy website." />
++      </Helmet>
++
++      <section className="mh-dark mh-destination-hero pt-28 pb-14 md:pt-36 md:pb-20">
++        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
++          <h1 className="mh-editorial-title font-bold text-white">Photo credits</h1>
++          <p className="mt-4 max-w-2xl leading-relaxed text-white/85">
++            Meet the photographers behind the images on our site and find the original photos and their licenses. Some images were cropped, resized, or converted to WebP.
++          </p>
++        </div>
++      </section>
++
++      <LightSection className="mh-light bg-white py-14 md:py-20">
++        <div className="max-w-7xl mx-auto space-y-12 px-5 sm:px-6 lg:px-8">
++          {creditGroups.map(({ title, licenseUrl, credits }) => (
++            <section key={title} aria-label={title}>
++              <h2 data-mh-reveal className="text-2xl font-bold text-[hsl(var(--primary))]">{title}</h2>
++              {licenseUrl && <p className="mt-3 text-sm"><CreditLink href={licenseUrl}>Pexels license</CreditLink></p>}
++              <ul data-mh-reveal-group className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
++                {credits.map(({ location, attribution, links }) => (
++                  <li data-mh-reveal key={location} className="mh-panel flex flex-col rounded-2xl border bg-white p-5">
++                    <h3 className="text-base font-bold text-[hsl(var(--primary))]">{location}</h3>
++                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{attribution}</p>
++                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
++                      {links.map((href, index) => (
++                        <CreditLink key={href} href={href}>
++                          {index === 0 ? 'Original photo' : href.startsWith('https://creativecommons.org/') ? 'License' : 'Photographer’s website'}
++                        </CreditLink>
++                      ))}
++                    </div>
++                  </li>
++                ))}
++              </ul>
++            </section>
++          ))}
++          <Link className="mh-outline-button inline-flex rounded-full px-5 py-2.5 text-sm font-semibold" to="/">
++            Back to homepage
++          </Link>
++        </div>
++      </LightSection>
++    </>
++  );
++}
+diff --git a/src/routes.tsx b/src/routes.tsx
+index 2e238aa..a3623fc 100644
+--- a/src/routes.tsx
++++ b/src/routes.tsx
+@@ -12,6 +12,7 @@ const AboutPage = lazy(() => import('./pages/about'));
+ const ContactPage = lazy(() => import('./pages/contact'));
+ const PrivacyPage = lazy(() => import('./pages/privacy'));
+ const PoliciesPage = lazy(() => import('./pages/policies'));
++const PhotoCreditsPage = lazy(() => import('./pages/photo-credits'));
+ const AdminLoginPage = lazy(() => import('./pages/admin/login'));
+ const AdminDashboardPage = lazy(() => import('./pages/admin/index'));
+ 
+@@ -56,6 +57,10 @@ export const routes: RouteObject[] = [
+     path: '/policies',
+     element: <PoliciesPage />,
+   },
++  {
++    path: '/photo-credits',
++    element: <PhotoCreditsPage />,
++  },
+   {
+     path: '/admin/login',
+     element: <AdminLoginPage />,
+@@ -72,6 +77,6 @@ export const routes: RouteObject[] = [
+ ];
+ 
+ // Types for type-safe navigation
+-export type Path = '/' | '/services/visit-visa' | '/services/visit-visa/:slug' | '/services/work-permit' | '/services/work-permit/:slug' | '/services/business-formation' | '/contact' | '/privacy';
++export type Path = '/' | '/services/visit-visa' | '/services/visit-visa/:slug' | '/services/work-permit' | '/services/work-permit/:slug' | '/services/business-formation' | '/contact' | '/privacy' | '/photo-credits';
+ 
+ export type Params = Record<string, string | undefined>;

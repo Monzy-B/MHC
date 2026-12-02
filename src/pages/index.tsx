@@ -281,7 +281,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <a href="/assets/destinations/photo-credits.txt" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
+          <a href="/photo-credits" className="mh-photo-credits" target="_blank" rel="noopener noreferrer">
             Photo credits
           </a>
         </div>
@@ -345,7 +345,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <a href="/assets/destinations/photo-credits.txt" target="_blank" rel="noopener noreferrer" className="mh-why-photo-credit">Photo credits</a>
+          <a href="/photo-credits" target="_blank" rel="noopener noreferrer" className="mh-why-photo-credit">Photo credits</a>
         </div>
       </section>
 

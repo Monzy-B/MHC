@@ -12,6 +12,7 @@ const AboutPage = lazy(() => import('./pages/about'));
 const ContactPage = lazy(() => import('./pages/contact'));
 const PrivacyPage = lazy(() => import('./pages/privacy'));
 const PoliciesPage = lazy(() => import('./pages/policies'));
+const PhotoCreditsPage = lazy(() => import('./pages/photo-credits'));
 const AdminLoginPage = lazy(() => import('./pages/admin/login'));
 const AdminDashboardPage = lazy(() => import('./pages/admin/index'));
 
@@ -57,6 +58,10 @@ export const routes: RouteObject[] = [
     element: <PoliciesPage />,
   },
   {
+    path: '/photo-credits',
+    element: <PhotoCreditsPage />,
+  },
+  {
     path: '/admin/login',
     element: <AdminLoginPage />,
   },
@@ -72,6 +77,6 @@ export const routes: RouteObject[] = [
 ];
 
 // Types for type-safe navigation
-export type Path = '/' | '/services/visit-visa' | '/services/visit-visa/:slug' | '/services/work-permit' | '/services/work-permit/:slug' | '/services/business-formation' | '/contact' | '/privacy';
+export type Path = '/' | '/services/visit-visa' | '/services/visit-visa/:slug' | '/services/work-permit' | '/services/work-permit/:slug' | '/services/business-formation' | '/contact' | '/privacy' | '/photo-credits';
 
 export type Params = Record<string, string | undefined>;
