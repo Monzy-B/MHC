@@ -1,0 +1,130 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png",
+    "searchQuery": "horizontal",
+    "alternatives": [
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/ed521f30-048b-4d12-8202-b3bdf8b3f861/transparent-0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb/logo-logo.png"
+    ],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png": {
+        "sessionId": "f6525ba9-4391-4163-b164-46c29face35e",
+        "logoId": "3b894c08-c875-4f6d-86d9-dc9543700e1e",
+        "groupId": "a0e9a117-92b9-4a05-a1ac-062dda63cd01"
+      },
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/ed521f30-048b-4d12-8202-b3bdf8b3f861/transparent-0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb/logo-logo.png": {
+        "sessionId": "ed521f30-048b-4d12-8202-b3bdf8b3f861",
+        "logoId": "0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb",
+        "groupId": "a0e9a117-92b9-4a05-a1ac-062dda63cd01"
+      }
+    },
+    "logoGroupId": "a0e9a117-92b9-4a05-a1ac-062dda63cd01",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-original-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png",
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/ed521f30-048b-4d12-8202-b3bdf8b3f861/transparent-0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/ed521f30-048b-4d12-8202-b3bdf8b3f861/original-0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb/logo-logo.png"
+    },
+    "mockupUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+    },
+    "landscapeMockupUrlMap": {},
+    "productMockupsMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-mug-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-card-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-tshirt-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-box-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+        }
+      ]
+    },
+    "productMockups": [
+      {
+        "type": "mug",
+        "label": "Mug",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-mug-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+      },
+      {
+        "type": "card",
+        "label": "Business Card",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-card-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+      },
+      {
+        "type": "tshirt",
+        "label": "T-Shirt",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-tshirt-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+      },
+      {
+        "type": "box",
+        "label": "Packaging",
+        "url": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-mockup-box-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png"
+      }
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-01T10:26:05.121Z",
+    "lastUpdated": "2026-12-01T10:28:37.380Z",
+    "surfaceMode": "dark",
+    "generatedForSurfaceColor": "#0a1f44",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/ed521f30-048b-4d12-8202-b3bdf8b3f861/transparent-0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb/logo-logo.png"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-transparent-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png",
+    "searchQuery": "favicon",
+    "alternatives": [],
+    "logoSourceMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-transparent-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png": {
+        "sessionId": "c35e26c4-c5dc-4c71-b9f5-c335787b90a0",
+        "logoId": "9cce8b7e-2741-405e-adf2-ddd24b579bc3",
+        "groupId": "a0e9a117-92b9-4a05-a1ac-062dda63cd01"
+      }
+    },
+    "logoGroupId": "a0e9a117-92b9-4a05-a1ac-062dda63cd01",
+    "solidUrlMap": {
+      "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-transparent-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-original-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png"
+    },
+    "userModified": false,
+    "createdAt": "2026-12-01T10:26:19.499Z",
+    "lastUpdated": "2026-12-01T10:26:34.301Z",
+    "surfaceMode": "dark",
+    "generatedForSurfaceColor": "#0a1f44",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-transparent-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png"
+  },
+  "pages/home/about": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1192061650",
+    "searchQuery": "professional business consultants working in modern office Doha Middle East",
+    "alternatives": [
+      "https://img1.wsimg.com/isteam/getty/1192061566",
+      "https://img1.wsimg.com/isteam/getty/1288561754",
+      "https://img1.wsimg.com/isteam/getty/2267807229",
+      "https://img1.wsimg.com/isteam/getty/2258394172"
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-01T10:35:26.543Z",
+    "lastUpdated": "2026-12-01T10:35:26.543Z",
+    "gettyId": "1192061650",
+    "alternativeGettyIds": [
+      "1192061566",
+      "1288561754",
+      "2267807229",
+      "2258394172"
+    ]
+  }
+}

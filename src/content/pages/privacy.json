@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "title": "Privacy Notice",
+    "lastUpdated": "December 2026"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "What information we collect",
+      "body": "When you submit an enquiry or upload documents through our website, we collect the information you provide: your name, phone number, email address, and any documents you choose to share with us."
+    },
+    {
+      "id": "s2",
+      "heading": "How we use your information",
+      "body": "We use your information solely to process your enquiry and provide the consultancy services you have requested. We do not sell, rent, or share your personal information with third parties for marketing purposes."
+    },
+    {
+      "id": "s3",
+      "heading": "Document storage",
+      "body": "Documents you upload are stored securely and are accessible only to our team. They are used exclusively to assess and progress your application. We retain documents only for as long as necessary to complete your service."
+    },
+    {
+      "id": "s4",
+      "heading": "Your rights",
+      "body": "You may request access to the information we hold about you, ask us to correct it, or ask us to delete it at any time by contacting us at info@mhconsultancy.co.site."
+    },
+    {
+      "id": "s5",
+      "heading": "Contact",
+      "body": "If you have any questions about how we handle your information, please contact us at info@mhconsultancy.co.site or via WhatsApp at +974 5032 6523."
+    }
+  ]
+}

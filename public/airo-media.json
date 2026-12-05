@@ -1,0 +1,16 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/f6525ba9-4391-4163-b164-46c29face35e/horizontal-transparent-3b894c08-c875-4f6d-86d9-dc9543700e1e/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/ed521f30-048b-4d12-8202-b3bdf8b3f861/transparent-0d4c1bbf-b2d5-4728-a223-b08f7dcc4bbb/logo-logo.png"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-transparent-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.wsimg.com/genai-assistant/logoagent/customer/be50890e-0dc3-41a6-8b5c-4bedab18a060/session/c35e26c4-c5dc-4c71-b9f5-c335787b90a0/favicon-transparent-9cce8b7e-2741-405e-adf2-ddd24b579bc3/logo-logo.png"
+  },
+  "pages/home/about": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/1192061650"
+  }
+}

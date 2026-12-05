@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "eyebrow": "Who we are",
+    "heading": "About MH Consultancy"
+  },
+  "intro": {
+    "para1": "MH Consultancy is a professional visa and immigration consultancy dedicated to assisting individuals in achieving their goals of working, traveling and settling abroad.",
+    "para2": "From our office in Doha, we help travellers, workers and business owners prepare for the next step. Our services include visit visa and work permit application support, as well as guidance on forming a company in Qatar.",
+    "para3": "We start by asking where you want to go, why you’re travelling and when you plan to leave. From there, we help identify a suitable application route, explain which documents you’ll need and review what you’ve prepared."
+  },
+  "mission": {
+    "heading": "Our Mission",
+    "body": "Our mission is to make the application process easier to understand. We explain what you need to provide, which steps we can help with and which decisions rest with the relevant authorities. That gives you a clearer picture of what to do and when."
+  },
+  "notice": {
+    "heading": "Important Notice",
+    "body": "MH Consultancy acts strictly as a consultancy and processing agency. All visa approvals are subject to the final decision of embassies and immigration authorities."
+  },
+  "services": {
+    "heading": "Our Services",
+    "credentialHeading": "Certified Migration Consultants",
+    "credentialBody": "We are a certified and authorized immigration consultancy in Qatar, fully qualified to manage the entire immigration process on behalf of our clients. We provide a wide range of migration and immigration services tailored to meet the unique needs and requirements of each client. As a trusted and officially registered consultancy in Qatar, we offer the following services, among many others."
+  },
+  "cta": {
+    "text": "Have a question? Get in touch with us directly.",
+    "button": "Chat on WhatsApp"
+  }
+}
