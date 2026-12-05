@@ -4,6 +4,8 @@
 
 Use the directory containing `package.json` as the root of the Render Static Site.
 
+For the Render document intake, staff portal and email notifications, see [Supabase and Resend setup](SUPABASE_SETUP.md).
+
 | Setting | Value |
 | --- | --- |
 | Build command | `npm ci --include=dev && npx vite build` |
@@ -11,7 +13,7 @@ Use the directory containing `package.json` as the root of the Render Static Sit
 | `NODE_VERSION` | Keep your existing pin if it meets the `22.22.0` minimum. |
 | Redirects/Rewrites | Add a **Rewrite** from `/*` to `/index.html` for direct links and refreshes. |
 
-The static build serves the public website. Form submission, uploads, and staff authentication require the server deployment below.
+Set the Supabase variables and deploy the backend from the setup guide to enable document submission and staff authentication on Render.
 
 ## GoDaddy Node.js hosting
 

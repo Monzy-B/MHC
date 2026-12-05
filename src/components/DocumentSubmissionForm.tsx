@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { MessageCircle, Upload, X, FileText, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { documentBackend, submitDocuments } from '@/lib/document-backend';
 
 export interface ExtraField {
   id: string;
@@ -111,7 +112,7 @@ export default function DocumentSubmissionForm({ service, country, extraFields, 
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
     setStatus('submitting');
@@ -123,16 +124,21 @@ export default function DocumentSubmissionForm({ service, country, extraFields, 
     fd.append('service', service);
     fd.append('country', country ?? '');
     fd.append('message', form.message.trim());
-    fd.append('website', ''); // honeypot — always empty
+    fd.append('website', String(new FormData(e.currentTarget).get('website') ?? ''));
+    fd.append('consent', String(form.consent));
     // Extra fields
     if (extraFields) {
       extraFields.forEach((f) => {
         fd.append(f.id, (extraValues[f.id] ?? '').trim());
       });
     }
-    files.forEach((f) => fd.append('files', f));
-
     try {
+      if (documentBackend) {
+        await submitDocuments(fd, files);
+        setStatus('success');
+        return;
+      }
+      files.forEach((f) => fd.append('files', f));
       const res = await fetch('/api/submissions', { method: 'POST', body: fd });
       const data: unknown = await res.json();
       if (res.ok && typeof data === 'object' && data !== null && 'ok' in data) {
@@ -144,8 +150,11 @@ export default function DocumentSubmissionForm({ service, country, extraFields, 
         setErrors((prev) => ({ ...prev, submit: msg }));
         setStatus('error');
       }
-    } catch {
-      setErrors((prev) => ({ ...prev, submit: 'Could not connect. Please check your connection and try again.' }));
+    } catch (error) {
+      const message = documentBackend && error instanceof Error && !(error instanceof TypeError)
+        ? error.message
+        : 'Could not connect. Please check your connection and try again.';
+      setErrors((prev) => ({ ...prev, submit: message }));
       setStatus('error');
     }
   };
@@ -176,6 +185,7 @@ export default function DocumentSubmissionForm({ service, country, extraFields, 
         <p className="text-sm text-[hsl(var(--muted-foreground))] mb-6">{serviceLabel}</p>
 
         <form onSubmit={handleSubmit} noValidate>
+          <input name="website" type="text" hidden tabIndex={-1} autoComplete="off" />
           {/* Honeypot — hidden from real users */}
           <input
             type="text"
@@ -392,7 +402,7 @@ export default function DocumentSubmissionForm({ service, country, extraFields, 
 
         {/* Privacy notice */}
         <p className="mt-5 text-xs text-[hsl(var(--muted-foreground))]/80 leading-relaxed border-t border-[hsl(var(--border))] pt-4">
-          Your documents and personal information are stored securely and used only to process your visa enquiry. We do not share your information with third parties. You may request deletion of your data at any time by contacting us at info@mhconsultancy.co.site.
+          Your documents and personal information are stored securely and used only to process your visa enquiry. {documentBackend ? 'Document access is restricted to authorised staff.' : 'We do not share your information with third parties.'} You may request deletion of your data at any time by contacting us at info@mhconsultancy.co.site.
         </p>
       </div>
 

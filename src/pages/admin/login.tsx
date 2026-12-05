@@ -1,11 +1,13 @@
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { signIn } from '@/lib/auth/auth-client';
+import { documentBackend, signInDocumentStaff } from '@/lib/document-backend';
 import { Lock, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -17,11 +19,14 @@ export default function AdminLogin() {
     setError('');
     setLoading(true);
     try {
-      const result = await signIn.email({ email: email.trim(), password });
-      if (result.error) {
+      const signedIn = documentBackend
+        ? await signInDocumentStaff(email.trim(), password)
+        : !(await signIn.email({ email: email.trim(), password })).error;
+      if (!signedIn) {
         setError('Invalid email or password. Please try again.');
       } else {
-        navigate('/admin');
+        const linked = searchParams.get('submission');
+        navigate(linked ? '/admin?submission=' + encodeURIComponent(linked) : '/admin', { replace: true });
       }
     } catch {
       setError('Sign-in failed. Please try again.');

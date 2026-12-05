@@ -1,0 +1,6 @@
+project_id = "mh-consultancy"
+
+[functions.submit-documents]
+# Clients do not need staff accounts. The handler validates the request and
+# requires a separate upload token to finalize a particular draft.
+verify_jwt = false

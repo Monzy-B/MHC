@@ -1,7 +1,8 @@
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useSession, signOut } from '@/lib/auth/auth-client';
+import { documentBackend, downloadDocument, listDocumentSubmissions, updateDocumentStatus, useDocumentStaffSession, type StaffSubmission } from '@/lib/document-backend';
 import {
   Search,
   LogOut,
@@ -24,21 +25,6 @@ import {
 interface FileEntry {
   original: string;
   saved: string;
-}
-
-interface Submission {
-  id: number;
-  submissionId: string;
-  submittedAt: string;
-  fullName: string;
-  phone: string;
-  email: string;
-  service: string;
-  country: string | null;
-  message: string | null;
-  files: FileEntry[];
-  fileCount: number;
-  status: string;
 }
 
 const STATUS_LABELS: Record<string, string> = {
@@ -87,24 +73,33 @@ function StatusDropdown({
   onChange: (next: string) => void;
 }) {
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
 
   async function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const next = e.target.value;
     setSaving(true);
+    setError(false);
     try {
-      await fetch(`/api/admin/submissions/${submissionId}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: next }),
-        credentials: 'include',
-      });
+      if (documentBackend) await updateDocumentStatus(submissionId, next);
+      else {
+        const response = await fetch(`/api/admin/submissions/${submissionId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: next }),
+          credentials: 'include',
+        });
+        if (!response.ok) throw new Error('Unable to save status');
+      }
       onChange(next);
+    } catch {
+      setError(true);
     } finally {
       setSaving(false);
     }
   }
 
   return (
+    <>
     <select
       value={current}
       onChange={handleChange}
@@ -116,6 +111,8 @@ function StatusDropdown({
       <option value="in_progress">In progress</option>
       <option value="done">Done</option>
     </select>
+    {error && <p className="mt-2 text-xs text-red-700" role="alert">Could not save the status.</p>}
+    </>
   );
 }
 
@@ -125,27 +122,40 @@ function SubmissionRow({
   onToggle,
   onStatusChange,
 }: {
-  sub: Submission;
+  sub: StaffSubmission;
   isOpen: boolean;
   onToggle: () => void;
   onStatusChange: (id: string, status: string) => void;
 }) {
   const files = Array.isArray(sub.files) ? sub.files : [];
+  const [downloadError, setDownloadError] = useState(false);
 
   function downloadUrl(saved: string) {
     return `/api/admin/submissions/${sub.submissionId}/files/${encodeURIComponent(saved)}`;
   }
 
-  async function downloadAll() {
-    for (const f of files) {
+  async function downloadFile(f: FileEntry) {
+    if (documentBackend) {
+      await downloadDocument(f.saved, f.original);
+    } else {
       const a = document.createElement('a');
       a.href = downloadUrl(f.saved);
       a.download = f.original;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      // Small delay so the browser doesn't block multiple downloads
-      await new Promise((r) => setTimeout(r, 300));
+    }
+  }
+
+  async function downloadFiles(entries: FileEntry[]) {
+    setDownloadError(false);
+    try {
+      for (const file of entries) {
+        await downloadFile(file);
+        if (entries.length > 1) await new Promise((resolve) => setTimeout(resolve, 300));
+      }
+    } catch {
+      setDownloadError(true);
     }
   }
 
@@ -179,6 +189,8 @@ function SubmissionRow({
               <Detail icon={<Mail size={14} />} label="Email" value={sub.email} />
               <Detail icon={<Globe size={14} />} label="Service" value={`${sub.service}${sub.country ? ' — ' + sub.country : ''}`} />
               <Detail icon={<Calendar size={14} />} label="Submitted" value={formatDate(sub.submittedAt)} />
+              {sub.extraFields?.companyType && <Detail icon={<FileText size={14} />} label="Company type" value={sub.extraFields.companyType} />}
+              {sub.extraFields?.businessActivity && <Detail icon={<FileText size={14} />} label="Business activity" value={sub.extraFields.businessActivity} />}
             </div>
             <div className="flex flex-col gap-3">
               {sub.message && (
@@ -212,7 +224,7 @@ function SubmissionRow({
                 </h4>
                 {files.length > 1 && (
                   <button
-                    onClick={downloadAll}
+                    onClick={() => void downloadFiles(files)}
                     className="flex items-center gap-1.5 text-xs font-semibold text-[hsl(var(--accent))] hover:underline"
                   >
                     <Download size={13} />
@@ -220,6 +232,7 @@ function SubmissionRow({
                   </button>
                 )}
               </div>
+              {downloadError && <p className="mb-3 text-xs text-red-700" role="alert">Could not download a document. Please try again.</p>}
               <div className="flex flex-col gap-2">
                 {files.map((f, i) => (
                   <div
@@ -230,14 +243,14 @@ function SubmissionRow({
                       <FileText size={15} className="shrink-0 text-[hsl(var(--accent))]" />
                       <span className="text-sm truncate">{f.original}</span>
                     </div>
-                    <a
-                      href={downloadUrl(f.saved)}
-                      download={f.original}
+                    <button
+                      type="button"
+                      onClick={() => void downloadFiles([f])}
                       className="flex items-center gap-1 text-xs font-semibold text-[hsl(var(--accent))] hover:underline shrink-0 ml-3"
                     >
                       <Download size={13} />
                       Download
-                    </a>
+                    </button>
                   </div>
                 ))}
               </div>
@@ -266,48 +279,77 @@ function Detail({ icon, label, value }: { icon: React.ReactNode; label: string; 
 // ─── Main page ────────────────────────────────────────────────────────────────
 
 export default function AdminDashboard() {
-  const { user: sessionUser, isPending } = useSession();
+  return documentBackend ? <SupabaseDashboard /> : <LegacyDashboard />;
+}
+
+function SupabaseDashboard() {
+  const { user, isPending } = useDocumentStaffSession();
+  return <Dashboard sessionUser={user} isPending={isPending} />;
+}
+
+function LegacyDashboard() {
+  const { user, isPending } = useSession();
+  return <Dashboard sessionUser={user} isPending={isPending} />;
+}
+
+function Dashboard({ sessionUser, isPending }: { sessionUser: { email?: string } | null; isPending: boolean }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const linked = searchParams.get('submission');
+  const loginDestination = linked ? '/admin/login?submission=' + encodeURIComponent(linked) : '/admin/login';
 
-  const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [submissions, setSubmissions] = useState<StaffSubmission[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  const request = useRef<AbortController | null>(null);
 
   // Auto-open a submission linked from email
   useEffect(() => {
-    const linked = searchParams.get('submission');
     if (linked) setOpenId(linked);
-  }, [searchParams]);
+  }, [linked]);
 
   // Redirect to login if not authenticated
   useEffect(() => {
     if (!isPending && !sessionUser) {
-      navigate('/admin/login');
+      navigate(loginDestination, { replace: true });
     }
-  }, [isPending, sessionUser, navigate]);
+  }, [isPending, sessionUser, loginDestination, navigate]);
 
   const fetchSubmissions = useCallback(async (q: string) => {
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
     setLoading(true);
+    setLoadError('');
     try {
-      const url = q.trim() ? `/api/admin/submissions?search=${encodeURIComponent(q.trim())}` : '/api/admin/submissions';
-      const res = await fetch(url, { credentials: 'include' });
-      if (res.status === 401) {
-        navigate('/admin/login');
-        return;
+      let data: StaffSubmission[];
+      if (documentBackend) {
+        data = await listDocumentSubmissions(q, controller.signal);
+      } else {
+        const url = q.trim() ? `/api/admin/submissions?search=${encodeURIComponent(q.trim())}` : '/api/admin/submissions';
+        const res = await fetch(url, { credentials: 'include', signal: controller.signal });
+        if (res.status === 401) {
+          navigate(loginDestination, { replace: true });
+          return;
+        }
+        if (!res.ok) throw new Error('Unable to load submissions');
+        data = await res.json() as StaffSubmission[];
       }
-      const data = await res.json() as Submission[];
-      setSubmissions(data);
+      if (!controller.signal.aborted) setSubmissions(data);
+    } catch {
+      if (!controller.signal.aborted) setLoadError('Unable to load submissions. Select Refresh to try again.');
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
-  }, [navigate]);
+  }, [loginDestination, navigate]);
 
   useEffect(() => {
     if (sessionUser) {
-      fetchSubmissions(search);
+      void fetchSubmissions(search);
     }
+    return () => request.current?.abort();
   }, [sessionUser, fetchSubmissions, search]);
 
   function handleStatusChange(submissionId: string, next: string) {
@@ -317,8 +359,14 @@ export default function AdminDashboard() {
   }
 
   async function handleSignOut() {
-    await signOut();
-    navigate('/admin/login');
+    if (documentBackend) {
+      const { error } = await documentBackend.auth.signOut({ scope: 'local' });
+      if (error) {
+        setLoadError('Could not sign out. Please try again.');
+        return;
+      }
+    } else await signOut();
+    navigate('/admin/login', { replace: true });
   }
 
   if (isPending) {
@@ -387,11 +435,12 @@ export default function AdminDashboard() {
           </div>
 
           {/* Content */}
+          {loadError && <p className="mb-4 text-sm text-red-700" role="alert">{loadError}</p>}
           {loading ? (
             <div className="flex justify-center py-20">
               <div className="animate-spin rounded-full h-8 w-8 border-2 border-[hsl(var(--primary))] border-t-transparent" />
             </div>
-          ) : submissions.length === 0 ? (
+          ) : !loadError && submissions.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <Inbox size={48} className="text-[hsl(var(--muted-foreground))] mb-4 opacity-40" />
               <h2 className="text-lg font-semibold text-[hsl(var(--foreground))] mb-1">
