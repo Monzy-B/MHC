@@ -50,12 +50,7 @@ VITE_SUPABASE_URL=https://hlzjcmefkkcjpbkgqtyb.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_-GT6xMkeHvEPketHvbyJhw_N-l7JvIt
 ```
 
-The build command stays `npm ci --include=dev && npx vite build`, and the publish directory stays `dist/client`. Keep both existing rules in this order with the **Rewrite** action.
-
-| Source | Destination |
-| --- | --- |
-| `/airo-assets/images/pages/home/about` | `/assets/mh-about.webp` |
-| `/*` | `/index.html` |
+See [Render deployment and Google Search Console](DEPLOYMENT.md#render-static-site) for the build command, environment settings and both rewrite rules. If document intake and staff sign-in are already running, retain your existing Supabase and Resend configuration.
 
 ## 5. Run a pilot with a dummy document
 

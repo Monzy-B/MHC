@@ -77,13 +77,13 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>MH Consultancy — Visa &amp; Immigration Services, Doha Qatar</title>
+        <title>Visa &amp; Immigration Consultancy in Doha | MH Consultancy</title>
         <meta
           name="description"
-          content="Expert visa and immigration consultancy based in Doha, Qatar. Work permits, visit visas, and business formation — your journey starts here."
+          content="MH Consultancy in Doha, Qatar helps with visit visas, work permits, Umrah packages and business formation. Explore our services and speak with our team."
         />
-        <meta property="og:title" content="MH Consultancy — Visa & Immigration Services" />
-        <meta property="og:description" content="Expert visa and immigration consultancy based in Doha, Qatar." />
+        <meta property="og:title" content="Visa & Immigration Consultancy in Doha | MH Consultancy" />
+        <meta property="og:description" content="Get help with visit visas, work permits, Umrah packages and business formation from our team in Doha, Qatar." />
         <meta property="og:type" content="website" />
       </Helmet>
 

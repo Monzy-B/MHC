@@ -15,8 +15,8 @@ export default function UmrahPackagesPage() {
   return (
     <>
       <Helmet>
-        <title>Umrah Packages — MH Consultancy</title>
-        <meta name="description" content={umrahDescription} />
+        <title>Umrah Packages from Qatar | MH Consultancy</title>
+        <meta name="description" content="Compare 5-, 7- and 10-day Umrah packages from Qatar, starting at QAR 1,149. Packages include visa, hotel, transport, Ziyarat, a guide and shuttle service." />
       </Helmet>
 
       <section className="mh-dark mh-destination-hero pt-28 pb-14 md:pt-36 md:pb-20">

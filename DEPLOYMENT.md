@@ -8,12 +8,34 @@ For the Render document intake, staff portal and email notifications, see [Supab
 
 | Setting | Value |
 | --- | --- |
-| Build command | `npm ci --include=dev && npx vite build` |
+| Build command | `npm ci --include=dev && npm run build:render` |
 | Publish directory | `dist/client` |
 | `NODE_VERSION` | Keep your existing pin if it meets the `22.22.0` minimum. |
-| Redirects/Rewrites | Add a **Rewrite** from `/*` to `/index.html` for direct links and refreshes. |
+| `VITE_PUBLIC_URL` | `https://mhc-c5ug.onrender.com` |
 
-Set the Supabase variables and deploy the backend from the setup guide to enable document submission and staff authentication on Render.
+Keep the existing `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` environment variables. The build prerenders the public pages, generates `/sitemap.xml` and opens crawling on the Render deployment.
+
+After the new build succeeds, set these two Render rules in order. Choose **Rewrite** for both.
+
+| Source | Destination |
+| --- | --- |
+| `/airo-assets/images/pages/home/about` | `/assets/mh-about.webp` |
+| `/*` | `/app-shell.html` |
+
+### Google Search Console
+
+1. Open [Google Search Console](https://search.google.com/search-console) and add a **URL prefix** property for `https://mhc-c5ug.onrender.com/`.
+2. Choose the **HTML tag** verification method. Copy the value between quotes after `content=` in the verification tag.
+3. In Render, add an environment variable named `GOOGLE_SITE_VERIFICATION` with that value and redeploy. You can do this with the first SEO deploy.
+4. Wait until the deploy is live. Click **Verify** in Search Console and keep the verification variable in Render.
+5. Open **Sitemaps**, enter `sitemap.xml` and click **Submit**. Confirm the sitemap report shows **Success**.
+6. Use **URL inspection → Test live URL** on the homepage and `/services/work-permit`. Check that the rendered pages have their own title and content. Click **Request indexing** for the homepage and the main service pages. The sitemap covers the other service, country and package URLs.
+
+After deployment, open [robots.txt](https://mhc-c5ug.onrender.com/robots.txt) and [sitemap.xml](https://mhc-c5ug.onrender.com/sitemap.xml) to verify that they return the expected text and XML. Refresh a destination page and `/admin/login`. Use a fictitious case and a dummy PDF for a full upload and notification check.
+
+For local visibility, claim or verify the existing [Google Business Profile](https://business.google.com/) for MH Consultancy in Doha. Use the same business name, office address and phone as on the site, and add the live website URL.
+
+When the company domain goes live, set `VITE_PUBLIC_URL` to the preferred HTTPS domain and rebuild. Add the new domain to Search Console and submit the new sitemap. Redirect old URLs to the equivalent paths on the new domain, and update the live origin and staff links in the Supabase Edge Function configuration.
 
 ## GoDaddy Node.js hosting
 

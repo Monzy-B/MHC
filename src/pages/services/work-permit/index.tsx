@@ -12,10 +12,10 @@ export default function WorkPermitPage() {
   return (
     <>
       <Helmet>
-        <title>Work Permit Services — MH Consultancy</title>
+        <title>Work Permit Help from Qatar | MH Consultancy</title>
         <meta
           name="description"
-          content="MH Consultancy handles work permit applications for Turkey, UK, USA, Canada, Europe, and Schengen countries. Based in Doha, Qatar."
+          content="Get work permit guidance from Doha, Qatar. Explore document checklists for Canada, the UK, the US, Turkey and Europe, and get help preparing your application."
         />
       </Helmet>
 

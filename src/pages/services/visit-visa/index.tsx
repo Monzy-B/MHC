@@ -18,10 +18,10 @@ export default function VisitVisaPage() {
   return (
     <>
       <Helmet>
-        <title>Visit Visa Services — MH Consultancy</title>
+        <title>Visit Visa Help from Qatar | MH Consultancy</title>
         <meta
           name="description"
-          content="MH Consultancy handles visit visa applications for Turkey, UK, USA, Canada, Europe, and Schengen countries. Based in Doha, Qatar."
+          content="Get visit visa guidance from Doha, Qatar. Find document checklists for Canada, the UK, the US, Turkey and Schengen destinations, and get help applying."
         />
       </Helmet>
 

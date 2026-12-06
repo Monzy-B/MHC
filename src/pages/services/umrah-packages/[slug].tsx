@@ -19,8 +19,8 @@ export default function UmrahPackagePage() {
   return (
     <>
       <Helmet>
-        <title>{title} — MH Consultancy</title>
-        <meta name="description" content={intro} />
+        <title>{title} from Qatar | MH Consultancy</title>
+        <meta name="description" content={`${title} from Qatar for ${formatUmrahPrice(price)}. Includes visa, hotel, transport, Ziyarat, a guide and shuttle service. Contact our Doha team.`} />
       </Helmet>
       <section className="mh-dark mh-destination-hero pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="mh-editorial-grid max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">

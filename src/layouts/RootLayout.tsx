@@ -3,6 +3,8 @@ import { useLocation } from 'react-router';
 import { MotionConfig } from 'motion/react';
 import WebsiteSound from '@/components/WebsiteSound';
 import { useWebsiteMotion } from '@/lib/use-website-motion';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { getPageStructuredData, getSearchImage, getSearchPage } from '@/lib/public-search';
 import Header from './parts/Header';
 import Footer from './parts/Footer';
 import Website from './Website';
@@ -41,6 +43,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
   const { pathname } = useLocation();
   const publicPage = !/^\/admin(?:\/|$)/i.test(pathname);
   const main = useWebsiteMotion(pathname, publicPage);
+  const origin = useJsonLdSiteUrl();
+  const page = getSearchPage(pathname);
+  const canonical = page && origin ? origin + page.path : '';
+  const structuredData = page && origin
+    ? JSON.stringify(getPageStructuredData(page, origin)).replace(/</g, '\\u003c')
+    : '';
 
   return (
     <Website className={publicPage ? 'mh-site' : undefined}>
@@ -50,6 +58,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
           name="description"
           content="MH Consultancy provides expert visa and immigration support from our team in Doha, Qatar. Work permits, visit visas, and business formation — we guide you every step of the way."
         />
+        {!page && <meta name="robots" content="noindex, nofollow" />}
+        {canonical ? <link rel="canonical" href={canonical} /> : null}
+        {canonical ? <meta property="og:url" content={canonical} /> : null}
+        {canonical ? <meta property="og:site_name" content="MH Consultancy" /> : null}
+        {page && origin ? <meta property="og:image" content={origin + getSearchImage(page)} /> : null}
+        {structuredData ? <script type="application/ld+json">{structuredData}</script> : null}
       </Helmet>
       <Header useNewBrand={publicPage} />
       <main ref={main}>

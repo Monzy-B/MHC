@@ -24,10 +24,10 @@ export default function AboutPage() {
   return (
     <>
       <Helmet>
-        <title>About Us – MH Consultancy</title>
+        <title>About MH Consultancy | Immigration Consultants in Doha</title>
         <meta
           name="description"
-          content="Learn about MH Consultancy, a professional visa and immigration consultancy helping clients with work permits, visit visas and business formation."
+          content="Meet MH Consultancy, a visa and immigration consultancy in Doha, Qatar. Learn how our team helps with visit visas, work permits and business formation."
         />
         <meta property="og:title" content="About Us – MH Consultancy" />
         <meta

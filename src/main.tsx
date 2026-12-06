@@ -60,6 +60,13 @@ const tree = (
 // SSR markup is detected via a child element inside the #app root. hydrateRoot
 // reattaches to the server-rendered tree; createRoot mounts fresh for dev/
 // pre-SSR fallback.
+const staticPath = rootElement.dataset.mhStaticPath;
+const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+const matchesStaticPath = !staticPath || staticPath === currentPath;
+if (!matchesStaticPath) {
+  rootElement.replaceChildren();
+  document.head.querySelectorAll('[data-rh="true"], [data-airo-seo-default]').forEach((tag) => tag.remove());
+}
 if (rootElement.firstElementChild) {
   hydrateRoot(rootElement, tree);
 } else {

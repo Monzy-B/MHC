@@ -123,7 +123,7 @@ export default function ContactPage() {
   return (
     <>
       <Helmet>
-        <title>Contact Us — MH Consultancy</title>
+        <title>Contact MH Consultancy in Doha, Qatar</title>
         <meta name="description" content="Get in touch with MH Consultancy in Doha, Qatar. Send us a message, email us at info@mhconsultancy.co.site, or reach us on WhatsApp." />
         <meta property="og:title" content="Contact Us — MH Consultancy" />
         <meta property="og:description" content="Get in touch with MH Consultancy in Doha, Qatar." />
